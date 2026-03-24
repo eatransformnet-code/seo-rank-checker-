@@ -738,8 +738,10 @@ def export():
         download_name=f"rank_history_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
     )
 
+# gunicornでもローカル起動でも必ずDB初期化
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     port = int(os.environ.get("PORT", 5000))
     print(f"起動中 → http://localhost:{port}")
     app.run(host="0.0.0.0", port=port, debug=False)
