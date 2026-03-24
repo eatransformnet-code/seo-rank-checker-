@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: seo-rank-checker
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 300 --workers 1
+    envVars:
+      - key: DB_PATH
+        value: /tmp/rank_history.db
